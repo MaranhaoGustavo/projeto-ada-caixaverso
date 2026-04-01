@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Build da imagem api-vendas
+        run: docker build -t scale-to-insight/api-vendas ./services/api-vendas
+
+      - name: Build da imagem api-relatorios
+        run: docker build -t scale-to-insight/api-relatorios ./services/api-relatorios
+
+      - name: Build da imagem etl
+        run: docker build -t scale-to-insight/etl ./etl
+
+      # Deploy (simulado — em produção faria push para um registry e deploy no servidor)
+      # - name: Deploy
+      #   run: |
+      #     docker push scale-to-insight/api-vendas
+      #     docker push scale-to-insight/api-relatorios
+      #     docker push scale-to-insight/etl
+      #     ssh usuario@servidor "docker-compose pull && docker-compose up -d"
